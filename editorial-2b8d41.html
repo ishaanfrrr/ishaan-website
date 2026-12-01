@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ishaan Sharma: design and engineering</title>
+  <meta name="description" content="Ishaan Sharma studies Industrial Engineering and Computer Science at Virginia Tech. Selected work: the OscarAI website, Mise en Feast, GeoCycle.">
+  <meta name="theme-color" content="#f5f2ec">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a class="wordmark" href="#top">Ishaan Sharma</a>
+      <nav aria-label="Primary">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+        <ul class="nav-list" id="nav-list">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="Ishaan_Sharma_Resume.pdf">Résumé (PDF)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow">Industrial Engineering + Computer Science, Virginia Tech</p>
+      <h1 id="hero-title">I design and build software that people can <em>actually use.</em></h1>
+      <p class="lede">I designed the public website for OscarAI, an AI waste-sorting startup. I also built GeoCycle, a sustainability app, and Mise en Feast, which turns grocery receipts into meal plans.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#work">See the work</a>
+        <a class="btn btn-secondary" href="#contact">Get in touch</a>
+      </div>
+      <dl class="hero-facts">
+        <div><dt>Now</dt><dd>Student researcher, Northwestern University</dd></div>
+        <div><dt>Studying</dt><dd>B.S. IE + CS, Philosophy minor</dd></div>
+        <div><dt>Based in</dt><dd>Blacksburg, Virginia</dd></div>
+      </dl>
+    </section>
+
+    <!-- ================= WORK ================= -->
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head work-head">
+        <div>
+          <h2 id="work-title">Selected work</h2>
+          <p class="intro">An internship, a hackathon build and two personal projects. Each one links to the live version.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter projects by type">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="websites" aria-pressed="false">Websites</button>
+          <button class="filter" type="button" data-filter="apps" aria-pressed="false">Apps</button>
+          <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI</button>
+          <button class="filter" type="button" data-filter="tools" aria-pressed="false">Tools</button>
+        </div>
+        <p class="filter-status" id="filter-status" role="status">Showing all 4 projects</p>
+      </div>
+
+      <!-- Featured: OscarAI -->
+      <article class="project p-featured is-first" id="p-oscarai" data-tags="websites" aria-labelledby="oscarai-title">
+        <div class="p-head">
+          <p class="project-label"><span class="kind">Internship</span><span>OscarAI</span><span>Jun 2025 to Aug 2026</span></p>
+          <h3 id="oscarai-title">The OscarAI website</h3>
+          <p class="summary">The public site for an award-winning startup that sorts waste with AI. I designed it and kept iterating on it through launch.</p>
+        </div>
+        <figure>
+          <div class="stage">
+            <img class="stage-desktop" src="assets/img/oscarai-desktop.png" width="1440" height="900"
+                 alt="The oscarai.ca homepage at desktop width: the OscarAI wordmark, the line 'We solved waste management.', and a phone showing a video of the sorting bin.">
+            <img class="stage-phone" src="assets/img/oscarai-mobile.png" width="780" height="1688" loading="lazy"
+                 alt="The same homepage at phone width.">
+          </div>
+          <figcaption>oscarai.ca at desktop and phone widths, captured from the live site in November 2026.</figcaption>
+        </figure>
+        <div class="p-body">
+          <dl class="facts">
+            <div><dt>Role</dt><dd>Software Development Intern, one of 3 picked from 200+ applicants</dd></div>
+            <div><dt>Team</dt><dd>Remote, cross-functional</dd></div>
+            <div><dt>Live</dt><dd><a class="link ext" href="https://oscarai.ca" target="_blank" rel="noopener">oscarai.ca</a></dd></div>
+          </dl>
+          <div>
+            <h4>What I did</h4>
+            <ul class="clean-list">
+              <li>Designed the company's official website and iterated on it under launch deadlines, weighing usability, page speed and brand identity.</li>
+              <li>Turned product requirements from the wider team into features that shipped to the live site.</li>
+            </ul>
+            <div class="actions">
+              <button class="btn btn-primary" type="button" data-case="oscarai">Read the case study</button>
+              <a class="btn btn-secondary ext" href="https://oscarai.ca" target="_blank" rel="noopener">Visit oscarai.ca</a>
+              <a class="link ext" href="https://github.com/ItzXizZ/oscarai-website" target="_blank" rel="noopener">Source on GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mise en Feast: explains a pipeline, so text leads and the steps are numbered -->
+      <article class="project p-split" id="p-misenfeast" data-tags="apps ai" aria-labelledby="mef-title">
+        <div class="split-text">
+          <p class="project-label"><span class="kind">Hackathon project</span><span>VTHacks 14</span><span>Sep 2026</span></p>
+          <h3 id="mef-title">Mise en Feast</h3>
+          <p class="summary">Photograph a grocery receipt and get a pantry that keeps itself up to date, plus recipes ranked by what expires first.</p>
+          <ol class="steps">
+            <li><strong>Read the receipt.</strong> A FastAPI backend sends the photo to Gemini vision and gets back structured JSON that has to match a schema.</li>
+            <li><strong>Keep the pantry right.</strong> Alias tables match receipt names to ingredients. Unit conversion and quantities are plain, deterministic math.</li>
+            <li><strong>Cook what spoils first.</strong> Recipe cards are ranked by expiry date, and Gemini writes meal plans from what you bought.</li>
+            <li><strong>Ask the assistant.</strong> A kitchen assistant runs on Claude through Amazon Bedrock. Its tool calls are validated in code before they can change any data.</li>
+          </ol>
+          <p class="stack"><span class="visually-hidden">Built with: </span>Python, FastAPI, JavaScript, Supabase, Gemini API, Claude API</p>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" data-case="misenfeast">Read the case study</button>
+            <a class="link ext" href="https://nowwere.cooking" target="_blank" rel="noopener">Open nowwere.cooking</a>
+          </div>
+        </div>
+        <figure class="split-media">
+          <div class="panel">
+            <img src="assets/img/misenfeast-mobile.png" width="780" height="1688" loading="lazy"
+                 alt="Mise en Feast on a phone: the headline 'Now we're cooking. a pantry that fills itself.', a Get started button, and a recipe card for spinach and garlic pasta tagged 'Uses your spinach, 2 days left'.">
+          </div>
+          <figcaption>The live landing page at phone width.</figcaption>
+        </figure>
+      </article>
+
+      <!-- GeoCycle: a mobile app, so two phone screens side by side -->
+      <article class="project p-pair" id="p-geocycle" data-tags="apps ai" aria-labelledby="geo-title">
+        <div class="p-head">
+          <p class="project-label"><span class="kind">Personal project</span><span>Mar 2026</span></p>
+          <h3 id="geo-title">GeoCycle</h3>
+          <p class="summary">Point your camera at a piece of waste and GeoCycle tells you how to get rid of it properly.</p>
+        </div>
+        <figure>
+          <div class="panel pair">
+            <img src="assets/img/geocycle-home.png" width="780" height="1688" loading="lazy"
+                 alt="GeoCycle sign-in screen with the tagline 'Sustainable choices, made simple.'">
+            <img src="assets/img/geocycle-scan.png" width="780" height="1688" loading="lazy"
+                 alt="GeoCycle scanner screen asking for camera access so it can tell whether an item can be recycled.">
+          </div>
+          <figcaption>The web build at geocycle.vercel.app: sign-in, and the scanner asking for camera access.</figcaption>
+        </figure>
+        <div class="p-cols">
+          <div>
+            <h4>What it does</h4>
+            <ul class="clean-list">
+              <li>A computer vision classifier identifies waste from a photo and returns disposal guidance.</li>
+              <li>An environmental news feed, formatted by an LLM.</li>
+              <li>A community forum, built with Upstash Redis and Firebase Auth.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>How it's built</h4>
+            <p>React Native and Expo for the app, with a web build on Vercel. A Node.js and Express API sits behind it, using Groq and Firebase.</p>
+            <div class="actions">
+              <button class="btn btn-primary" type="button" data-case="geocycle">Read the case study</button>
+              <a class="link ext" href="https://geocycle.vercel.app/" target="_blank" rel="noopener">Open GeoCycle</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Caesar: small tool, so a compact row with a live demo on request -->
+      <article class="project p-compact" id="p-caesar" data-tags="tools" aria-labelledby="caesar-title">
+        <figure class="compact-media">
+          <div class="demo-slot" id="caesar-slot">
+            <img src="assets/img/caesar-desktop.png" width="1440" height="900" loading="lazy"
+                 alt="Caesar Cipher Decoder with a sample ciphertext entered. The top result, shift 3, reads 'THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG. MEET ME AT THE USUAL PLACE AT TEN.'">
+          </div>
+          <figcaption id="caesar-caption">Every possible shift, ranked. The correct one, shift 3, scores best.</figcaption>
+        </figure>
+        <div class="compact-text">
+          <p class="project-label"><span class="kind">Personal project</span></p>
+          <h3 id="caesar-title">Caesar Cipher Decoder</h3>
+          <p>Paste text encrypted with a Caesar shift. The decoder scores every possible shift against English letter frequencies and lists the likeliest plaintext first.</p>
+          <p class="stack"><span class="visually-hidden">Built with: </span>React</p>
+          <div class="actions">
+            <button class="btn btn-secondary" type="button" id="caesar-load" aria-controls="caesar-slot">Try it here</button>
+            <a class="link ext" href="https://caesar-cipher-alpha.vercel.app/" target="_blank" rel="noopener">Open in a new tab</a>
+            <a class="link ext" href="https://github.com/ishaanfrrr/caesar-cipher" target="_blank" rel="noopener">Source</a>
+          </div>
+          <p class="demo-status" id="caesar-status" role="status"></p>
+        </div>
+      </article>
+
+      <div class="empty-state" id="work-empty" hidden>
+        <p>No projects match this filter yet.</p>
+        <button class="btn btn-secondary" type="button" data-filter-reset>Show all work</button>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <figure class="portrait">
+          <img src="ishaanheadshot.jpg" width="1086" height="1448" loading="lazy"
+               alt="Ishaan Sharma, smiling, in a dark suit and patterned tie, standing outdoors in front of a tree.">
+        </figure>
+        <div class="about-text">
+          <h2 id="about-title">About</h2>
+          <p class="lead">Helping people get access to technology is what drives most of my work.</p>
+          <p>Before Virginia Tech, I spent four years as a Lead Sensei at Code Ninjas, teaching more than 300 kids ages 6 to 14 to code in JavaScript, C#, Lua and block-based languages. Over the same years I co-led Power Up Project, a student-run nonprofit that refurbished and gave away more than 300 devices, worth over $80,000, to underserved communities.</p>
+          <p>Now I study Industrial Engineering and Computer Science, with a minor in Philosophy. I'm also a student researcher at Northwestern University, where I debug bonded-sphere chain simulations with a graduate researcher and a professor.</p>
+          <p>Outside of that: music (hip-hop, lo-fi, electronic, and my own tracks), building games in Roblox and Unity since 2018, and six years in a TED-partnered Toastmasters club.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section wrap" id="experience" aria-labelledby="xp-title">
+      <div class="section-head">
+        <h2 id="xp-title">Experience</h2>
+      </div>
+      <ol class="xp-list">
+        <li class="xp">
+          <p class="xp-when">Sep 2025 to now</p>
+          <div><h3 class="xp-role">Student Researcher</h3><p class="xp-org">Northwestern University, hybrid</p></div>
+          <p class="xp-what">Develop and debug bonded-sphere chain simulations in Linux, fixing long-standing stability and accuracy problems. The findings are expected to inform a publication on chain-particle interaction dynamics.</p>
+        </li>
+        <li class="xp">
+          <p class="xp-when">Jun 2025 to Aug 2026</p>
+          <div><h3 class="xp-role">Software Development Intern</h3><p class="xp-org">OscarAI, remote</p></div>
+          <p class="xp-what">Designed and iterated on the company's official website. One of 3 interns selected from more than 200 applicants.</p>
+        </li>
+        <li class="xp">
+          <p class="xp-when">Aug 2024 to May 2026</p>
+          <div><h3 class="xp-role">Chief Design Officer</h3><p class="xp-org">Affinity, Virtual Enterprises International</p></div>
+          <p class="xp-what">Built the product line's visual identity and website, and represented Affinity at the VEI national competition with pitches and design showcases.</p>
+        </li>
+        <li class="xp">
+          <p class="xp-when">Jun 2022 to Aug 2026</p>
+          <div><h3 class="xp-role">Lead Sensei</h3><p class="xp-org">Code Ninjas, Naperville</p></div>
+          <p class="xp-what">More than 1,000 hours teaching 300+ students. One of three staff trusted with a center key, running opening, closing and daily operations, and mentoring junior staff.</p>
+        </li>
+        <li class="xp">
+          <p class="xp-when">Aug 2022 to Aug 2026</p>
+          <div><h3 class="xp-role">Co-President, volunteer</h3><p class="xp-org">Power Up Project, Naperville</p></div>
+          <p class="xp-what">800+ hours running a student-run nonprofit partnered with the Illinois Computer Equity Network: donor intake, IRS-compliant tax receipts and outreach.</p>
+        </li>
+        <li class="xp">
+          <p class="xp-when">Dec 2018 to Dec 2024</p>
+          <div><h3 class="xp-role">Club President</h3><p class="xp-org">Toastmasters International, TED-partnered club</p></div>
+          <p class="xp-what">Six years as a member and two as president, running operations, member engagement and meetings.</p>
+        </li>
+      </ol>
+
+      <div class="edu">
+        <h3 class="edu-title">Education</h3>
+        <dl class="edu-list">
+          <div><dt>Virginia Tech</dt><dd>B.S. Industrial Engineering and Computer Science, Philosophy minor, Honors College. Aug 2026 to May 2029.</dd></div>
+          <div><dt>Neuqua Valley High School</dt><dd>Naperville, Illinois. 2022 to 2026. ACT 35, 17 AP courses.</dd></div>
+        </dl>
+        <p><a class="link" href="Ishaan_Sharma_Resume.pdf">Download the full résumé</a> <span class="meta">(PDF, 113 KB)</span></p>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact-grid">
+        <div>
+          <h2 id="contact-title">Get in touch</h2>
+          <p class="intro">Email is the quickest way to reach me. The form sends to the same inbox.</p>
+          <ul class="contact-links">
+            <li><span class="cl-label">Email</span><a class="link" href="mailto:ishaans@vt.edu">ishaans@vt.edu</a></li>
+            <li><span class="cl-label">LinkedIn</span><a class="link ext" href="https://www.linkedin.com/in/ishaansha/" target="_blank" rel="noopener">in/ishaansha</a></li>
+            <li><span class="cl-label">GitHub</span><a class="link ext" href="https://github.com/ishaanfrrr" target="_blank" rel="noopener">ishaanfrrr</a></li>
+            <li><span class="cl-label">Instagram</span><a class="link ext" href="https://www.instagram.com/ishaanfrrr" target="_blank" rel="noopener">ishaanfrrr</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <form class="contact-form" id="contact-form" action="https://formspree.io/f/xbdezgke" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="Portfolio contact form">
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error">
+              <p class="field-error" id="f-name-error"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-error">
+              <p class="field-error" id="f-email-error"></p>
+            </div>
+            <div class="field">
+              <label for="f-message">Message</label>
+              <textarea id="f-message" name="message" rows="6" required aria-describedby="f-message-hint f-message-error"></textarea>
+              <p class="field-hint" id="f-message-hint">A few sentences is plenty.</p>
+              <p class="field-error" id="f-message-error"></p>
+            </div>
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="f-gotcha">Leave this field empty</label>
+              <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit" id="f-submit">Send message</button>
+            </div>
+            <p class="form-status" id="form-status" role="status"></p>
+          </form>
+
+          <div class="form-success" id="form-success" tabindex="-1" hidden>
+            <h3>Message sent</h3>
+            <p>Thanks for writing. It's in my inbox now, and I'll reply to the email address you gave.</p>
+            <button class="btn btn-secondary" type="button" id="form-again">Send another message</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER / COLOPHON ================= -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2 class="footer-title">Colophon</h2>
+        <p>Designed and built with HTML, CSS and a small amount of plain JavaScript. Headlines are set in Newsreader by Production Type. Body text uses your device's system typeface. Project screenshots were captured from each live site in November 2026.</p>
+      </div>
+      <div class="footer-side">
+        <p>Other versions of this site: <a class="link" href="index.html">ASCII</a> and <a class="link" href="game.html">platformer</a>.</p>
+        <p>© 2026 Ishaan Sharma</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CASE STUDY DIALOG ================= -->
+  <dialog class="case" id="case-dialog" aria-labelledby="case-title">
+    <div class="case-inner">
+      <div class="case-bar">
+        <p class="draft-badge">Draft for review</p>
+        <button class="btn btn-secondary case-close" type="button">Close</button>
+      </div>
+      <div class="case-body" id="case-body"></div>
+    </div>
+  </dialog>
+
+  <template id="case-oscarai">
+    <p class="project-label"><span class="kind">Internship</span><span>OscarAI</span><span>Jun 2025 to Aug 2026</span></p>
+    <h2 id="case-title">The OscarAI website</h2>
+    <img class="case-img" src="assets/img/oscarai-desktop.png" width="1440" height="900" alt="The oscarai.ca homepage at desktop width.">
+    <h3>Context</h3>
+    <p>OscarAI is an award-winning environmental sustainability startup building AI waste-sorting technology. I joined as one of three software engineering interns, selected from more than 200 applicants.</p>
+    <h3>What I did</h3>
+    <ul class="clean-list">
+      <li>Designed the company's official website and iterated on it under launch deadlines.</li>
+      <li>Balanced usability, page speed and brand identity in each iteration.</li>
+      <li>Worked with the wider team to turn product requirements into features that shipped.</li>
+    </ul>
+    <h3>Decisions</h3>
+    <p class="draft-note"><strong>Draft:</strong> Add two or three design decisions and the reason for each. For example: how the homepage is structured, what changed between iterations, and why.</p>
+    <h3>Outcome</h3>
+    <p class="draft-note"><strong>Draft:</strong> Add a result you can stand behind, such as the launch date, feedback from the team, or any traffic or pre-order numbers you are allowed to share.</p>
+  </template>
+
+  <template id="case-misenfeast">
+    <p class="project-label"><span class="kind">Hackathon project</span><span>VTHacks 14</span><span>Sep 2026</span></p>
+    <h2 id="case-title">Mise en Feast</h2>
+    <img class="case-img" src="assets/img/misenfeast-desktop.png" width="1440" height="900" alt="The Mise en Feast landing page at desktop width.">
+    <h3>The idea</h3>
+    <p>Photograph a grocery receipt. Mise en Feast reads what you bought, works out how long each item lasts, and tells you what to cook before it goes bad.</p>
+    <h3>How it works</h3>
+    <ul class="clean-list">
+      <li>A FastAPI backend uses Gemini vision with structured JSON schemas to read receipts and write meal plans.</li>
+      <li>An AI kitchen assistant runs on Claude through Amazon Bedrock. Every tool call is validated in code before it can change data.</li>
+      <li>Ingredient matching and unit conversion use alias tables and deterministic pantry math.</li>    </ul>
+    <h3>Team and my part</h3>
+    <p class="draft-note"><strong>Draft:</strong> Name your teammates, if any, and say which parts you built yourself.</p>
+    <h3>What happened next</h3>
+    <p class="draft-note"><strong>Draft:</strong> Add the judging result if there was one, what you would build next, and what you learned.</p>
+  </template>
+
+  <template id="case-geocycle">
+    <p class="project-label"><span class="kind">Personal project</span><span>Mar 2026</span></p>
+    <h2 id="case-title">GeoCycle</h2>
+    <h3>What it does</h3>
+    <p>GeoCycle identifies waste from a photo and tells you how to dispose of it. It also has an environmental news feed formatted by an LLM, and a community forum.</p>
+    <h3>How it's built</h3>
+    <ul class="clean-list">
+      <li>React Native and Expo app, with a web build deployed on Vercel.</li>
+      <li>Node.js and Express API.</li>
+      <li>Computer vision classifier for waste photos.</li>
+      <li>Community forum built with Upstash Redis and Firebase Auth.</li>
+      <li>Other services: Groq and Firebase.</li>
+    </ul>
+    <h3>Why I built it</h3>
+    <p class="draft-note"><strong>Draft:</strong> Explain what prompted GeoCycle and who it is for. Confirm whether it was a solo personal project.</p>
+    <h3>Results</h3>
+    <p class="draft-note"><strong>Draft:</strong> Add how accurate the classifier is in practice, or how many people have used the app, if you know.</p>
+  </template>
+</body>
+</html>
