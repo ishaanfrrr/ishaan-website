@@ -269,9 +269,9 @@
     </div>
   </div>
   <div class="hero-meta">
-    render <b>raymarch.sdf</b><br>
+    render <b>eyeball.trace</b><br>
     grid <b id="m-grid">—</b><br>
-    move cursor to relight
+    move cursor. it's watching
   </div>
   <div class="scroll-hint">scroll ↓</div>
 </header>
@@ -404,7 +404,7 @@
   const bootLines = [
     "[ <span class=ok>ok</span> ] mounting /home/ishaan",
     "[ <span class=ok>ok</span> ] loading glyph table (" + RAMP.length + " levels)",
-    "[ <span class=ok>ok</span> ] compiling sdf raymarcher",
+    "[ <span class=ok>ok</span> ] calibrating eyeball tracker",
     "[ <span class=ok>ok</span> ] converting portrait → ascii",
     "[ <span class=ok>ok</span> ] starting session…",
   ];
@@ -515,7 +515,7 @@
   document.querySelectorAll(".rule").forEach((r) => (r.textContent = "─".repeat(300)));
   document.querySelectorAll(".dots").forEach((d) => (d.textContent = ".".repeat(400)));
 
-  /* ---------------- hero raymarcher ---------------- */
+  /* ---------------- hero eyeball ---------------- */
   const heroCanvas = $("#hero-canvas");
   let H = null, heroVisible = true;
   function heroSetup() {
@@ -523,89 +523,81 @@
     H = grid(heroCanvas, fs);
     $("#m-grid").textContent = `${H.cols}×${H.rows}`;
   }
-  // scene state (set per frame)
-  let cA, sA, cB, sB, s1x, s1y, s1z, s2x, s2y, s2z;
-  function smin(a, b, k) { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; }
-  function sdf(x, y, z) {
-    // rotate around Y then X
-    const x1 = x * cA - z * sA, z1 = x * sA + z * cA;
-    const y1 = y * cB - z1 * sB, z2 = y * sB + z1 * cB;
-    const q = Math.sqrt(x1 * x1 + y1 * y1) - 1.0;
-    let d = Math.sqrt(q * q + z2 * z2) - 0.38;
-    let dx = x - s1x, dy = y - s1y, dz = z - s1z;
-    d = smin(d, Math.sqrt(dx * dx + dy * dy + dz * dz) - 0.34, 0.6);
-    dx = x - s2x; dy = y - s2y; dz = z - s2z;
-    d = smin(d, Math.sqrt(dx * dx + dy * dy + dz * dz) - 0.24, 0.6);
-    return d;
-  }
-  let fps = 60, lastT = 0, smoothX = 0, smoothY = 0;
+  // eyeball: a ray-traced sphere that turns to look at the cursor
+  const EYE_R = 1.35, CAM = 4.2;
+  const LIGHT = (() => { const l = Math.hypot(-0.55, 0.65, -1); return [-0.55 / l, 0.65 / l, -1 / l]; })();
+  let fps = 60, gx = 0, gy = 0, gz = -1, pupil = 0.24;
   function heroFrame(t) {
     if (!H) return;
     const { ctx, w, h, cw, ch, cols, rows } = H;
     const time = t * 0.001;
-    smoothX += (mouse.x - smoothX) * 0.05;
-    smoothY += (mouse.y - smoothY) * 0.05;
-    const ay = time * 0.55 + smoothX * 0.9, ax = time * 0.37 + smoothY * 0.7;
-    cA = Math.cos(ay); sA = Math.sin(ay); cB = Math.cos(ax); sB = Math.sin(ax);
-    s1x = Math.cos(time * 1.1) * 1.45; s1y = Math.sin(time * 1.6) * 0.7; s1z = Math.sin(time * 1.1) * 0.9;
-    s2x = Math.cos(time * -0.8 + 2) * 1.2; s2y = Math.cos(time * 1.3) * 1.0; s2z = Math.sin(time * -0.8 + 2) * 1.2;
-    // light follows cursor
-    let lx = 0.4 + smoothX * 1.2, ly = 0.7 - smoothY * 1.2, lz = -0.8;
-    const ll = Math.hypot(lx, ly, lz); lx /= ll; ly /= ll; lz /= ll;
 
     const narrow = w < 860;
-    const cx = narrow ? w * 0.5 : w * 0.7, cy = narrow ? h * 0.32 : h * 0.48;
     const scale = narrow ? Math.min(w, h) * 0.24 : Math.min(w * 0.5, h) * 0.3;
-    const R = 2.35, CAM = 4.2, eps = 0.003;
+    const cx = narrow ? w * 0.5 : w * 0.7;
+    const cy = (narrow ? h * 0.32 : h * 0.48) + Math.sin(time * 0.9) * scale * 0.04; // slow float
     const mr = 110, mr2 = mr * mr;
     const heroTop = heroCanvas.getBoundingClientRect().top;
+
+    // gaze target: the cursor (in front of the screen), or an idle drift until it moves
+    let tx, ty, near0 = 1;
+    if (mouse.px > -999) {
+      tx = (mouse.px - cx) / scale; ty = -((mouse.py - heroTop) - cy) / scale;
+      near0 = Math.min(1, Math.hypot(tx, ty) / 3); // 0 when the cursor is on the eye
+    } else { tx = Math.sin(time * 0.7) * 1.6; ty = Math.sin(time * 0.43) * 0.8; }
+    const tl = Math.hypot(tx, ty, 4.2); // bigger depth = less extreme turns
+    gx += (tx / tl - gx) * 0.12; gy += (ty / tl - gy) * 0.12; gz += (-4.2 / tl - gz) * 0.12;
+    const gl = Math.hypot(gx, gy, gz); gx /= gl; gy /= gl; gz /= gl;
+    // basis around the gaze, for the iris pattern
+    let ux = gz, uz = -gx; const ul = Math.hypot(ux, uz) || 1; ux /= ul; uz /= ul;
+    const vx = gy * uz, vy = gz * ux - gx * uz, vz = -gy * ux;
+    // pupil widens as the cursor gets close
+    pupil += ((0.19 + (1 - near0) * 0.1 + Math.sin(time * 1.3) * 0.01) - pupil) * 0.08;
+    const IRIS = 0.56, cosP = Math.cos(pupil), cosI = Math.cos(IRIS);
+    const [lx, ly, lz] = LIGHT;
 
     ctx.clearRect(0, 0, w, h);
     let lastStyle = "";
     for (let r = 0; r < rows; r++) {
       const py = r * ch;
-      const v = -((py + ch / 2) - cy) / scale;
+      const sv = -((py + ch / 2) - cy) / scale;
       for (let c = 0; c < cols; c++) {
         const px = c * cw;
-        const u = ((px + cw / 2) - cx) / scale;
+        const su = ((px + cw / 2) - cx) / scale;
         const mdx = px - mouse.px, mdy = py - (mouse.py - heroTop);
         const near = mdx * mdx + mdy * mdy < mr2;
-        // ray
-        let dx = u / CAM, dy = v / CAM, dz = 1;
+        // ray from the camera, hit test against the sphere
+        let dx = su / CAM, dy = sv / CAM, dz = 1;
         const dl = Math.sqrt(dx * dx + dy * dy + 1); dx /= dl; dy /= dl; dz /= dl;
-        // bounding sphere
-        const b = -CAM * dz, disc = b * b - (CAM * CAM - R * R);
-        let bright = -1;
-        if (disc > 0) {
-          let tt = -b - Math.sqrt(disc);
-          const tMax = -b + Math.sqrt(disc);
-          for (let i = 0; i < 44 && tt < tMax; i++) {
-            const x = dx * tt, y = dy * tt, z = -CAM + dz * tt;
-            const d = sdf(x, y, z);
-            if (d < eps) {
-              // tetrahedral normal
-              const k = 0.002;
-              const a1 = sdf(x + k, y - k, z - k), a2 = sdf(x - k, y - k, z + k), a3 = sdf(x - k, y + k, z - k), a4 = sdf(x + k, y + k, z + k);
-              let nx = a1 - a2 - a3 + a4, ny = -a1 - a2 + a3 + a4, nz = -a1 + a2 - a3 + a4;
-              const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
-              const diff = Math.max(0, nx * lx + ny * ly + nz * lz);
-              const ndv = Math.abs(nx * dx + ny * dy + nz * dz);
-              const rim = Math.pow(1 - ndv, 3);
-              // specular (half vector between light and view)
-              let hx = lx - dx, hy = ly - dy, hz = lz - dz; const hl = Math.hypot(hx, hy, hz); hx /= hl; hy /= hl; hz /= hl;
-              const spec = Math.pow(Math.max(0, nx * hx + ny * hy + nz * hz), 24);
-              bright = Math.min(1, 0.08 + diff * 0.72 + rim * 0.35 + spec * 0.6);
-              break;
-            }
-            tt += d * 0.9;
-          }
-        }
+        const b = -CAM * dz, disc = b * b - (CAM * CAM - EYE_R * EYE_R);
         let char, style;
-        if (bright >= 0) {
-          const idx = 1 + Math.min(RAMP.length - 2, Math.floor(bright * (RAMP.length - 1)));
-          char = RAMP[idx];
+        if (disc > 0) {
+          const tt = -b - Math.sqrt(disc);
+          const nx = (dx * tt) / EYE_R, ny = (dy * tt) / EYE_R, nz = (-CAM + dz * tt) / EYE_R;
+          const diff = Math.max(0, nx * lx + ny * ly + nz * lz);
+          const rim = Math.pow(1 - Math.abs(nx * dx + ny * dy + nz * dz), 3);
+          const hx = lx - dx, hy = ly - dy, hz = lz - dz, hl = Math.hypot(hx, hy, hz);
+          const spec = Math.pow(Math.max(0, (nx * hx + ny * hy + nz * hz) / hl), 400);
+          const cosA = nx * gx + ny * gy + nz * gz; // 1 at the centre of the pupil
+          const phi = Math.atan2(nx * vx + ny * vy + nz * vz, nx * ux + nz * uz);
+          if (spec > 0.55) { char = "@"; style = "#e8e6e3"; } // glint
+          else if (cosA > cosP) continue; // pupil: left dark
+          else if (cosA > cosI) { // iris
+            const s = (Math.acos(Math.min(1, cosA)) - pupil) / (IRIS - pupil); // 0 at pupil edge, 1 at the rim
+            const fiber = 0.5 + 0.5 * Math.sin(phi * 26 + Math.sin(phi * 5) * 2.2 + s * 3);
+            let tone = 0.45 + fiber * 0.4 + Math.exp(-((s - 0.25) ** 2) / 0.005) * 0.25; // bright collarette ring
+            if (s > 0.86) tone *= 0.5; // dark limbal ring
+            const bright = Math.min(1, tone * (0.55 + diff * 0.45));
+            char = RAMP[6 + Math.min(5, Math.floor(bright * 6))];
+            style = `rgba(196,87,115,${(0.5 + bright * 0.5).toFixed(2)})`;
+          } else { // sclera, with a few veins toward the back
+            const bright = Math.min(0.85, 0.06 + diff * 0.62 + rim * 0.15);
+            char = RAMP[1 + Math.min(6, Math.floor(bright * 8))];
+            const back = 1 - cosA;
+            const vein = back > 0.6 && Math.abs(Math.sin(phi * 6 + back * 7 + Math.sin(phi * 13) * 0.6)) < 0.09;
+            style = vein ? `rgba(196,87,115,${(0.25 + bright * 0.5).toFixed(2)})` : `rgba(232,230,227,${(0.22 + bright * 0.78).toFixed(2)})`;
+          }
           if (near && Math.random() < 0.5) { char = rnd(GLYPHS); style = "#c45773"; }
-          else style = bright > 0.93 ? "#c45773" : `rgba(232,230,227,${(0.22 + bright * 0.78).toFixed(2)})`;
         } else if (near && Math.random() < 0.12) {
           char = rnd(GLYPHS); style = "rgba(196,87,115,0.55)";
         } else if (c % 6 === 0 && r % 3 === 0) {
@@ -620,11 +612,11 @@
   /* ---------------- portrait ---------------- */
   const pCanvas = $("#portrait");
   const img = new Image();
-  img.src = "ishaanheadshot.jpg";
+  img.src = "ishaan-portrait.jpg";
   let P = null, pData = null, pMode = "mono", pReveal = REDUCED ? 1 : 0, pRevealing = false, pVisible = false, pDirty = true;
   const pMouse = { x: -999, y: -999 };
-  // crop to head + shoulders
-  const CROP = { sx: 300, sy: 230, sw: 500, sh: 600 };
+  // the image file is already cropped to head + shoulders
+  const CROP = { sx: 0, sy: 0, sw: 600, sh: 720 };
   function portraitSetup() {
     if (!img.complete || !img.naturalWidth) return;
     const width = pCanvas.parentElement.clientWidth;
@@ -670,7 +662,7 @@
         const vig = Math.max(0, 1 - Math.pow(ex * ex + ey * ey, 2.2));
         if (vig <= 0.02) continue;
         let l = Math.min(1, Math.max(0, (lum[i] - lo) / (hi - lo || 1)));
-        l = Math.pow(l, 1.1) * vig;
+        l = Math.pow(l, 0.8) * vig; // < 1 lifts the midtones of the (dark) party photo
         const x = c * cw, y = r * ch;
         const dx = x - pMouse.x, dy = y - pMouse.y, inLens = dx * dx + dy * dy < lens2;
         let char;
@@ -680,8 +672,10 @@
         let style;
         if (inLens) { style = "#c45773"; if (Math.random() < 0.25) char = rnd(GLYPHS); }
         else if (pMode === "color") {
-          const k = 0.35 + 0.65 * vig;
-          style = `rgb(${(rgb[i * 4] * k + 40) | 0},${(rgb[i * 4 + 1] * k + 40) | 0},${(rgb[i * 4 + 2] * k + 40) | 0})`;
+          // keep the pixel's hue, but at the glyph's brightness, so dark colours still read
+          const R = rgb[i * 4], G = rgb[i * 4 + 1], B = rgb[i * 4 + 2];
+          const k = (70 + 185 * l) / Math.max(R, G, B, 1);
+          style = `rgb(${Math.min(255, R * k) | 0},${Math.min(255, G * k) | 0},${Math.min(255, B * k) | 0})`;
         } else style = `rgba(232,230,227,${(0.18 + l * 0.82).toFixed(2)})`;
         if (style !== last) { ctx.fillStyle = style; last = style; }
         ctx.fillText(char, x, y);
